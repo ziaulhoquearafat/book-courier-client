@@ -5,7 +5,7 @@ import { Toaster } from "react-hot-toast";
 import { RouterProvider } from "react-router";
 import AuthProvider from "./contexts/AuthContext/AuthProvider.jsx";
 import "./index.css";
-import { router } from "./routes/router.jsx";
+import { router } from "./routes/Router.jsx";
 
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 

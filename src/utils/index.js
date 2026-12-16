@@ -1,4 +1,5 @@
 import axios from "axios";
+import { auth } from "../firebase/firebase.config";
 
 export const imageUploadCloudinary = async (imageData) => {
   const formData = new FormData();
@@ -18,11 +19,15 @@ export const imageUploadCloudinary = async (imageData) => {
 };
 
 // save or update user in db
+// Sends the signed-in user's Firebase ID token, so the server can check
+// that the email really belongs to the person who just logged in.
 
 export const saveOrUpdateUser = async (userData) => {
+  const token = await auth.currentUser?.getIdToken();
   const { data } = await axios.post(
     `${import.meta.env.VITE_API_URL}/users`,
-    userData
+    userData,
+    token ? { headers: { Authorization: `Bearer ${token}` } } : undefined
   );
   return data;
 };
